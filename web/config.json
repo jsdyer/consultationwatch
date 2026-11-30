@@ -1,0 +1,95 @@
+{
+  "id": "consultationwatch",
+  "name": "Consultation Watch",
+  "searchTitle": "Federal consultations open for public comment in Canada",
+  "description": "Find federal consultations by subject, department and deadline, then open the participation or published report link.",
+  "creator": "Privy Council Office",
+  "sources": [
+    [
+      "Open Government consultation register",
+      "https://open.canada.ca/data/en/dataset/7c03f039-3753-4093-af60-74b0f7b2385d"
+    ]
+  ],
+  "note": "Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page.",
+  "columns": [
+    "Consultation",
+    "Register status",
+    "Department",
+    "Starts",
+    "Deadline",
+    "Subjects",
+    "What We Heard report",
+    "Participation URL",
+    "Report URL",
+    "Department registration number"
+  ],
+  "groupLabel": "Statuses",
+  "facetIndex": 2,
+  "show": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+  ],
+  "defaultGroup": "Accepting input",
+  "allowAll": true,
+  "pages": [
+    {
+      "slug": "open-federal-consultations",
+      "title": "Federal consultations accepting public input",
+      "group": "Accepting input",
+      "q": "",
+      "facet": ""
+    },
+    {
+      "slug": "health-canada-consultations",
+      "title": "Health Canada consultation deadlines and reports",
+      "group": "",
+      "q": "Health Canada",
+      "facet": ""
+    },
+    {
+      "slug": "published-consultation-reports",
+      "title": "Federal consultations with published reports",
+      "group": "",
+      "q": "",
+      "facet": "",
+      "where": [
+        6,
+        "Recorded as published"
+      ]
+    }
+  ],
+  "related": [
+    [
+      "ATIP records",
+      "https://coolcode.ca/atip/"
+    ],
+    [
+      "Federal bills",
+      "https://coolcode.ca/billclock/"
+    ]
+  ],
+  "links": [
+    [
+      7,
+      "Consultation or participation page"
+    ],
+    [
+      8,
+      "Published report"
+    ]
+  ],
+  "inputs": {
+    "consultations": "https://open.canada.ca/data/dataset/7c03f039-3753-4093-af60-74b0f7b2385d/resource/92bec4b7-6feb-4215-a5f7-61da342b2354/download/consultations.csv",
+    "dictionary": "https://open.canada.ca/data/recombinant-published-schema/consultations.json"
+  },
+  "sourceLine": "Departmental records in the Privy Council Office consultation register.",
+  "directoryTitle": "Federal consultation deadlines and report searches",
+  "example": "plastic",
+  "cron": "17 9 * * *",
+  "license": "https://open.canada.ca/en/open-government-licence-canada",
+  "extraFacet": 6
+}

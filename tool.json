@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "consultationwatch",
+  "title": "Consultation Watch",
+  "description": "Find federal consultations by subject, department and deadline, then open the participation or published report link.",
+  "category": "explorers",
+  "icon": "landmark",
+  "tags": [
+    "Canada",
+    "consultations",
+    "government",
+    "deadlines",
+    "reports"
+  ],
+  "url": "/consultationwatch/",
+  "source": "https://github.com/jsdyer/consultationwatch",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Departmental records in the Privy Council Office consultation register."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Federal consultation deadlines and report searches"
   }
 }
