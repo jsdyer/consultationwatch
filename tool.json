@@ -22,5 +22,9 @@
   "result_directory": {
     "path": "results/",
     "title": "Federal consultation deadlines and report searches"
+  },
+  "dataset": {
+    "title": "Canadian federal public consultation register",
+    "section": "sources"
   }
 }
