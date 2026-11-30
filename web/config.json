@@ -47,8 +47,8 @@
       "slug": "health-canada-consultations",
       "title": "Health Canada consultation deadlines and reports",
       "group": "",
-      "q": "Health Canada",
-      "facet": ""
+      "q": "",
+      "facet": "Health Canada"
     },
     {
       "slug": "published-consultation-reports",
@@ -70,6 +70,10 @@
     [
       "Federal bills",
       "https://coolcode.ca/billclock/"
+    ],
+    [
+      "How long did Canada’s Pharmacare Act take to pass?",
+      "https://coolcode.ca/field-notes/pharmacare-act-bill-timeline/"
     ]
   ],
   "links": [
