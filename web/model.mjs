@@ -15,3 +15,19 @@ export function sourceLink(value) {
     return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
   } catch { return ''; }
 }
+
+// Use the same matcher as the results, including accent folding and exclusion of URLs.
+// Prefer recognizable subjects, then real titles if the register has moved on.
+export function topicsFor(rows, topics, limit = 6) {
+  const ideas = [], seen = new Set();
+  const candidates = [...topics, ...rows.map(row => String(row[0]).trim().split(/\s+/u).slice(0,7).join(' '))];
+  for (const q of candidates) {
+    const key = fold(q).trim();
+    if (ideas.length >= limit) break;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    const count = selectRows(rows, q, '', 2).length;
+    if (count) ideas.push({q, count});
+  }
+  return ideas;
+}

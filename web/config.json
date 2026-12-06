@@ -92,7 +92,7 @@
   },
   "sourceLine": "Departmental records in the Privy Council Office consultation register.",
   "directoryTitle": "Federal consultation deadlines and report searches",
-  "example": "plastic",
+  "topics": ["international students", "oil spills", "Vancouver", "child care", "offshore renewable", "virtual assistant", "plastic", "internet", "air travel", "housing", "privacy", "food", "wildlife", "electricity", "rail", "accessibility", "climate", "health", "water"],
   "cron": "17 9 * * *",
   "license": "https://open.canada.ca/en/open-government-licence-canada",
   "extraFacet": 6

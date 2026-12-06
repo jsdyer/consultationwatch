@@ -1,4 +1,4 @@
-import {selectRows, sourceLink} from './model.mjs';
+import {selectRows, sourceLink, topicsFor} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
@@ -68,6 +68,23 @@ async function main() {
   const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
   group.value=!requested&&cfg.allowAll&&hasSearch?'':index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
   query.value=params.get('q')||'';
+  function topicLink(q, all, label) {
+    const a=document.createElement('a');
+    const url=new URL(location.href);
+    url.search=''; url.hash='status';
+    if (!all && group.value) url.searchParams.set('group',group.value);
+    else url.searchParams.set('scope','all');
+    if (q) url.searchParams.set('q',q);
+    a.href=url.href; a.textContent=label;
+    return a;
+  }
+  function showTopics() {
+    const ideas=topicsFor(rows,cfg.topics || []);
+    $('scope').textContent=(group.value || 'All statuses')+' · Counts cover this edition. Choosing a topic clears the department and report filters.';
+    $('topics').replaceChildren(...ideas.map(({q,count})=>topicLink(q,false,q+' · '+count.toLocaleString('en-CA'))));
+    $('ideas').hidden=!ideas.length;
+    query.placeholder=ideas.length?'Try '+ideas[0].q:'Search any subject';
+  }
   function filter(updateURL) {
     page=0;
     const extra = $('extra')?.value;
@@ -91,9 +108,14 @@ async function main() {
       history.replaceState(null,'',url);
     }
     draw(cfg);
+    const q=query.value.trim();
+    $('broaden').hidden=!!found.length || !(group.value || facet.value || extra);
+    $('broaden').replaceChildren(topicLink(q,true,q?'Search all statuses for “'+q+'” without other filters':'Show all statuses without filters'));
+    if (!updateURL && location.hash==='#status') status.focus();
   }
   async function load(selectedFacet='', updateURL=true, selectedExtra='') {
     const seq=++serial;
+    $('ideas').hidden=true; $('broaden').hidden=true;
     status.textContent='Loading records…'; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
     try {
       const list=index.groups.filter(g=>!group.value||g.label===group.value);
@@ -108,7 +130,7 @@ async function main() {
         const choices=[...new Set(rows.map(r=>r[cfg.extraFacet]).filter(Boolean))].sort();
         options($('extra'),choices,'All'); $('extra').value=choices.includes(selectedExtra)?selectedExtra:'';
       }
-      filter(updateURL);
+      showTopics(); filter(updateURL);
     } catch { if(seq===serial){ rows=[];found=[];status.textContent='Could not load these records. Choose another group or reload to retry.'; } }
   }
   group.addEventListener('change',()=>load());

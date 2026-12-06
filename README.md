@@ -3,7 +3,7 @@
 Find federal consultations by subject, department and deadline, then open the participation or published report link. [Open Consultation Watch](https://coolcode.ca/consultationwatch/) · [Saved results](https://coolcode.ca/consultationwatch/results/)
 
 <!-- coolcode:guide -->
-Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page.
+Choose a topic with a match count in the selected status. If a subject such as plastic has no open records, follow the link to search across statuses, including closed consultations. Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -14,7 +14,7 @@ Departmental records in the Privy Council Office consultation register. Each res
 
 ## Expand or customize
 
-Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
+Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Edit `topics` in the same file to prioritize subjects. Suggestions are counted in the loaded status, ignore department and report filters, and fall back to words from real titles. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
 
 ## Refresh and publish
 

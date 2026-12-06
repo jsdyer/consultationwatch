@@ -12,3 +12,13 @@ test('external source links must use a public web scheme',()=>{
  assert.equal(sourceLink('https://user:pw@example.org/'),'');
  assert.equal(sourceLink('https://example.org/'),'https://example.org/');
 });
+
+import {topicsFor} from '../web/model.mjs';
+test('topics follow the loaded edition, omit empty searches and count using the actual matcher',()=>{
+ const rows=[['Study permits in Québec','open'],['Study grants','open'],['Rail','open','https://example.com/plastic']];
+ const ideas=topicsFor(rows,['plastic','study','Study','quebec'],3);
+ assert.deepEqual(ideas.slice(0,2),[{q:'study',count:2},{q:'quebec',count:1}]);
+ for(const {q,count} of ideas) assert.equal(selectRows(rows,q,'',2).length,count);
+ assert.deepEqual(topicsFor([],['study']),[]);
+ assert.equal(topicsFor([['A future subject']],['plastic'])[0].q,'A future subject');
+});

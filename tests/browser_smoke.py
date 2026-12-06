@@ -16,9 +16,17 @@ try:
         page.on('pageerror',lambda exc:errors.append(str(exc)))
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#rows li').first).to_be_visible(timeout=20000)
+        suggestion=page.locator('#topics a').first
+        count=suggestion.inner_text().split(' · ')[-1]
+        suggestion.click()
+        expect(page.locator('#status')).to_contain_text(count+' matches')
+        expect(page.locator('#rows li').first).to_be_visible()
         page.locator('#query').fill('zzzz-nonexistent-example')
         page.get_by_role('button',name='Search',exact=True).click()
         expect(page.locator('#status')).to_contain_text('No matches')
+        page.locator('#broaden a').click()
+        expect(page.locator('#group')).to_have_value('')
+        expect(page.locator('#query')).to_have_value('zzzz-nonexistent-example')
         page.get_by_role('button',name='Clear',exact=True).click()
         expect(page.locator('#rows li').first).to_be_visible()
         if page.locator('#rows details').count():
