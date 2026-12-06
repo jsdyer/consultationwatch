@@ -6,3 +6,4 @@
 #topics a,#broaden a{display:inline-block;max-width:100%;background:#e4f2ea;border:1px solid #85ad99;color:#15473a;border-radius:.45rem;text-decoration:none;font-weight:600;padding:.48rem .75rem}
 #topics a:hover,#broaden a:hover{text-decoration:underline;background:white}
 #status{scroll-margin-top:6rem}
+#topics a::first-letter{text-transform:uppercase}

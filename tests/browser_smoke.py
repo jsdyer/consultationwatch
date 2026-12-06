@@ -19,7 +19,7 @@ try:
         suggestion=page.locator('#topics a').first
         count=suggestion.inner_text().split(' · ')[-1]
         suggestion.click()
-        expect(page.locator('#status')).to_contain_text(count+' matches')
+        expect(page.locator('#status')).to_contain_text(count+(' match ·' if count=='1' else ' matches ·'))
         expect(page.locator('#rows li').first).to_be_visible()
         page.locator('#query').fill('zzzz-nonexistent-example')
         page.get_by_role('button',name='Search',exact=True).click()

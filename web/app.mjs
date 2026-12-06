@@ -58,7 +58,7 @@ function draw(cfg) {
     }
     output.append(item);
   }
-  status.textContent = found.length ? found.length.toLocaleString('en-CA')+' matches · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
+  status.textContent = found.length ? found.length.toLocaleString('en-CA')+(found.length===1?' match':' matches')+' · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
   $('prev').disabled=page===0; $('next').disabled=(page+1)*take>=found.length;
 }
 async function main() {
