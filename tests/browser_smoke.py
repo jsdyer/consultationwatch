@@ -40,7 +40,8 @@ try:
             'checked_at':'2026-03-05T00:00:00Z',
             'groups':[{'label':'Accepting input','file':'demo.json','count':3}]}))
         page.route('**/data/demo.json',lambda route: route.fulfill(json=[
-            ['Topic '+key,'Accepting input','Dept','2026-01-01',end,'','Unspecified',
+            ['Topic '+key+(' on the future of early learning and child care across Canada' if key=='one' else ''),
+             'Accepting input','Dept','2026-01-01',end,'','Unspecified',
              'https://www.canada.ca/example/'+key,'',key] for key,end in
             [('one','2026-04-01'),('two','2026-05-01'),('old','2026-02-01')]]))
         page.clock.set_fixed_time('2026-03-06T00:00:00Z')
@@ -50,7 +51,14 @@ try:
         choices.first.check()
         choices.last.check()
         expect(page.locator('#deadline-status')).to_contain_text('2 selected')
-        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        for width in (320,390):
+            page.set_viewport_size({'width':width,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.locator('#chosen button').first.evaluate('''button => {
+                const label = document.createRange()
+                label.selectNodeContents(button)
+                return label.getClientRects().length === 1 && button.scrollWidth <= button.clientWidth
+            }'''), 'Remove must fit on one line beside a long consultation title'
         with page.expect_download() as export:
             page.locator('#download-calendar').click()
         text=Path(export.value.path()).read_text()
