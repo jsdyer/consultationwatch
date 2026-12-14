@@ -2,5 +2,19 @@
 <form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Search records<input id="query" type="search" placeholder="Search any subject"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
 <section id="ideas" hidden aria-labelledby="ideas-heading"><h2 id="ideas-heading">Try a topic</h2><p id="scope"></p><div id="topics"></div></section>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
+<section class="card" id="deadlines" aria-labelledby="deadline-title" hidden>
+<h2 id="deadline-title">Your deadline calendar</h2>
+<p>Choose consultations below. Only active entries with a dated deadline and a direct federal link qualify. Check the closing time on the department’s page.</p>
+<div id="calendar-tools" hidden>
+<ul id="chosen"></ul>
+<div class="buttons">
+<label>Advance reminder<select id="reminder"><option value="0">None</option><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option><option value="14">14 days</option></select></label>
+<button id="download-calendar" type="button">Download calendar (.ics)</button>
+<button id="clear-calendar" class="secondary" type="button">Clear selection</button>
+</div>
+<p class="edition">All-day events reflect the register at export. Imported dates do not update. Reminders are included only for future trigger dates (UTC) and depend on your calendar app. Reloading clears your selection.</p>
+</div>
+<p id="deadline-status" role="status"></p>
+</section>
 <h2>Matching records</h2><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="broaden" hidden></p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
 <h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs"></script>

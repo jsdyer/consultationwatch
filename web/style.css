@@ -7,3 +7,12 @@
 #topics a:hover,#broaden a:hover{text-decoration:underline;background:white}
 #status{scroll-margin-top:6rem}
 #topics a::first-letter{text-transform:uppercase}
+
+#deadline-title{margin-top:0;font-size:1.3rem}
+#deadlines p{margin:.4rem 0}
+#deadlines .buttons{align-items:end}
+#chosen{padding:0;list-style:none}
+#chosen li{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border-top:1px solid var(--line);padding:.55rem 0;overflow-wrap:anywhere}
+#chosen span{min-width:0}
+.pick-deadline{display:flex;align-items:center;gap:.6rem;cursor:pointer;margin-top:.75rem;padding:.55rem 0;border-top:1px solid var(--line);color:var(--ink)}
+.pick-deadline input{width:1.25rem;min-width:1.25rem;height:1.25rem;min-height:1.25rem;accent-color:var(--accent)}

@@ -1,3 +1,4 @@
+import {deadline,calendarFile} from './calendar.mjs';
 import {selectRows, sourceLink, topicsFor} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
@@ -25,7 +26,76 @@ function options(select, labels, first) {
 function field(dl, label, value) {
   dl.append(el('dt', label), el('dd', String(value)));
 }
+const chosen = new Map();
+const visibleChoices = [];
+let checkedAt;
+function updateCalendar() {
+  for (const {box,jump} of visibleChoices) {
+    box.checked=chosen.has(box.value);
+    jump.hidden=!box.checked;
+  }
+  $('calendar-tools').hidden=!chosen.size;
+  $('chosen').replaceChildren();
+  for (const [key,row] of chosen) {
+    const item=el('li'), remove=el('button','Remove');
+    remove.type='button'; remove.className='secondary';
+    remove.setAttribute('aria-label','Remove '+row[0]);
+    remove.onclick=()=>{
+      chosen.delete(key);
+      updateCalendar();
+      ($('chosen').querySelector('button') || $('deadline-title')).focus();
+    };
+    item.append(el('span',row[4]+' · '+row[0]),remove);
+    $('chosen').append(item);
+  }
+  $('deadline-status').textContent=chosen.size ? chosen.size+' selected across search results.' : 'No deadlines selected.';
+}
+function calendarChoice(row,item) {
+  const event=deadline(row,checkedAt);
+  if (event.reason) {
+    if (row[1]==='Accepting input'||row[1]==='Listed open, deadline passed') {
+      const note=el('p','Calendar unavailable. '+event.reason);
+      note.className='edition';
+      item.append(note);
+    }
+    return;
+  }
+  const label=el('label'),box=el('input'),jump=el('a','View calendar ↑');
+  label.className='pick-deadline';
+  box.type='checkbox'; box.value=event.uid; box.checked=chosen.has(event.uid);
+  box.setAttribute('aria-label','Include in calendar · '+row[0]);
+  box.onchange=()=>{
+    if (box.checked) chosen.set(event.uid,row);
+    else chosen.delete(event.uid);
+    updateCalendar();
+  };
+  label.append(box,el('span','Include '+event.end+' in calendar'));
+  jump.href='#deadlines';jump.hidden=!box.checked;
+  visibleChoices.push({box,jump});
+  item.append(label,jump);
+}
+$('clear-calendar').onclick=()=>{
+  chosen.clear();
+  updateCalendar();
+  $('deadline-title').focus();
+};
+$('download-calendar').onclick=()=>{
+  const result=calendarFile(chosen.values(),checkedAt,Number($('reminder').value));
+  if (!result.count) {
+    $('deadline-status').textContent='None of the selected deadlines are still eligible. Reload to check the latest register.';
+    return;
+  }
+  const a=el('a');
+  a.href=URL.createObjectURL(new Blob([result.text],{type:'text/calendar;charset=utf-8'}));
+  a.download='consultation-deadlines.ics';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const omitted=chosen.size-result.count;
+  $('deadline-status').textContent='Exported '+result.count+' deadline'+(result.count===1?'':'s')+
+    ' with '+result.reminders+' reminder'+(result.reminders===1?'':'s')+'.'+
+    (omitted?' Omitted '+omitted+' entries that need review.':'');
+};
 function draw(cfg) {
+  visibleChoices.length=0;
   output.replaceChildren();
   for (const row of found.slice(page * take, (page + 1) * take)) {
     const item = el('li'), title = el('h3', row[0]), details = el('dl');
@@ -56,6 +126,7 @@ function draw(cfg) {
         } catch {delete more.dataset.loaded;more.append(el('p','Could not load this history. Reopen to retry.'));}
       }); item.append(more);
     }
+    calendarChoice(row,item);
     output.append(item);
   }
   status.textContent = found.length ? found.length.toLocaleString('en-CA')+(found.length===1?' match':' matches')+' · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
@@ -63,6 +134,10 @@ function draw(cfg) {
 }
 async function main() {
   const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
+  checkedAt=index.checked_at;
+  $('deadline-title').tabIndex=-1;
+  $('deadlines').hidden=false;
+  updateCalendar();
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
   const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
@@ -76,6 +151,16 @@ async function main() {
     else url.searchParams.set('scope','all');
     if (q) url.searchParams.set('q',q);
     a.href=url.href; a.textContent=label;
+    // Keep a private selection while moving between local topics. Leave
+    // standard link behaviour intact for new tabs and copied URLs.
+    a.addEventListener('click',async event=>{
+      if (!chosen.size || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      query.value=q;
+      if (all) group.value='';
+      history.replaceState(null,'',url);
+      await load('',false);
+    });
     return a;
   }
   function showTopics() {

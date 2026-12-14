@@ -35,6 +35,37 @@ try:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         (ROOT/'browser-checks').mkdir(exist_ok=True)
         page.screenshot(path=str(ROOT/'browser-checks/mobile.png'))
+        # Deterministic register, including a flag left open after its deadline.
+        page.route('**/data/index.json',lambda route: route.fulfill(json={
+            'checked_at':'2026-03-05T00:00:00Z',
+            'groups':[{'label':'Accepting input','file':'demo.json','count':3}]}))
+        page.route('**/data/demo.json',lambda route: route.fulfill(json=[
+            ['Topic '+key,'Accepting input','Dept','2026-01-01',end,'','Unspecified',
+             'https://www.canada.ca/example/'+key,'',key] for key,end in
+            [('one','2026-04-01'),('two','2026-05-01'),('old','2026-02-01')]]))
+        page.clock.set_fixed_time('2026-03-06T00:00:00Z')
+        page.goto('http://127.0.0.1:'+str(server.server_port)+'/')
+        choices=page.locator('.pick-deadline input')
+        expect(choices).to_have_count(2)
+        choices.first.check()
+        choices.last.check()
+        expect(page.locator('#deadline-status')).to_contain_text('2 selected')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        with page.expect_download() as export:
+            page.locator('#download-calendar').click()
+        text=Path(export.value.path()).read_text()
+        assert text.count('BEGIN:VEVENT')==2 and text.count('BEGIN:VALARM')==2
+        assert 'Topic old' not in text and '20260401' in text
+        page.locator('#topics a').first.click()
+        expect(page.locator('#chosen li')).to_have_count(2)
+        expect(page.locator('#rows li')).to_have_count(1)
+        page.get_by_role('button',name='Clear',exact=True).click()
+        expect(choices.first).to_be_checked()
+        page.locator('#chosen button').first.click()
+        expect(choices.first).not_to_be_checked()
+        page.locator('#clear-calendar').click()
+        expect(choices.last).not_to_be_checked()
+        expect(page.locator('#calendar-tools')).to_be_hidden()
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

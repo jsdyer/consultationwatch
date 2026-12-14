@@ -3,7 +3,7 @@
 Find federal consultations by subject, department and deadline, then open the participation or published report link. [Open Consultation Watch](https://coolcode.ca/consultationwatch/) · [Saved results](https://coolcode.ca/consultationwatch/results/)
 
 <!-- coolcode:guide -->
-Choose a topic with a match count in the selected status. If a subject such as plastic has no open records, follow the link to search across statuses, including closed consultations. Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page.
+Choose a topic with a match count in the selected status. If a subject such as plastic has no open records, follow the link to search across statuses, including closed consultations. Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Select eligible deadlines across search results to download an all-day calendar with department links. Confirm that submissions are still accepted on the department’s page.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -11,6 +11,12 @@ Choose a topic with a match count in the selected status. If a subject such as p
 Departmental records in the Privy Council Office consultation register. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
 
 - [Open Government consultation register](https://open.canada.ca/data/en/dataset/7c03f039-3753-4093-af60-74b0f7b2385d)
+
+## Deadline calendar
+
+Use **Include in calendar** to collect deadlines across result pages and filters, then choose a reminder and download the local ICS file. Choosing another topic keeps the list in the same tab. Reloading clears it. Only records listed as accepting input with department and registration details, a valid non-past deadline, a compatible start date (if present) and a direct HTTPS Canada.ca or GC.ca participation link qualify. Already published reports are held for review. The page checks dates against the register and the UTC current day again on export. Off-domain links may still lead to valid consultations but need individual review.
+
+Events use the department and registration number as a stable identity. Each includes the register check date, export date and source link. These are all-day reminders. Check the department’s current cutoff and time zone before submitting. No selection is uploaded. Your calendar app may sync an imported file, ignore alerts or duplicate repeated imports. An import never updates automatically. Recheck the register and replace the calendar if dates change.
 
 ## Expand or customize
 
