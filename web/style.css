@@ -17,3 +17,67 @@
 #chosen button{flex:none;white-space:nowrap}
 .pick-deadline{display:flex;align-items:center;gap:.6rem;cursor:pointer;margin-top:.75rem;padding:.55rem 0;border-top:1px solid var(--line);color:var(--ink)}
 .pick-deadline input{width:1.25rem;min-width:1.25rem;height:1.25rem;min-height:1.25rem;accent-color:var(--accent)}
+
+/* Public consultation desk */
+:root{--ink:#211f48;--accent:#46358f;--muted:#545474;--line:#cecbde;color:#242342;background-color:#f8f7f4}
+header,main,footer{max-width:76rem}
+header{font-size:.95rem}
+main{padding-top:0}
+.public-voice{background:url("./voices.svg") no-repeat 99% 50%/36% auto;padding:clamp(1.5rem,3vw,2.5rem) 39% 1.75rem 0}
+.public-voice h1{font-family:system-ui,sans-serif;line-height:1;font-weight:830;font-size:clamp(2.55rem,5.6vw,4.8rem);letter-spacing:-.064em;margin:0}
+.public-voice .intro{margin:.8rem 0;max-width:35rem;line-height:1.4;font-size:1.09rem}
+.public-voice nav{font-weight:700;font-size:.93rem;gap:.5rem 1.2rem}
+.public-voice [hidden],#horizon[hidden]{display:none}
+#form{border:none;background:var(--ink);color:white;grid-template-columns:1fr 1.28fr 1.4fr 1fr auto;border-radius:10px 10px 0 0;gap:.75rem;padding:1.15rem 1.2rem}
+#form label{min-width:0;font-size:.89rem}
+#form select,#query{width:100%;font-size:.98rem;background:white;color:#221e47;border:0;min-height:44px;font-weight:500}
+#form button{border:1px solid transparent;color:#221e47;min-height:44px;background:#ffce60;font-weight:750}
+#form .secondary{background:transparent;border-color:#b3aecd;color:white}
+#form button:hover{background:white;color:var(--ink)}
+#form .buttons{gap:.4rem;flex-wrap:nowrap}
+#horizon{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;padding:.65rem 1.15rem;background:#ece9fc;border-bottom:2px solid var(--ink)}
+#horizon button{background:none;border:1px solid #928cbc;border-radius:24px;color:var(--ink);font-weight:650;font-size:.91rem;padding:.42rem .8rem;min-height:40px}
+#horizon button:hover{background:white}
+#horizon button[aria-pressed=true]{background:#45378b;color:white;border-color:transparent}
+#window-note{font-size:.86rem;color:#494568;flex-basis:100%;margin:0}
+#topics a,#broaden a{background:white;color:#413485;border:1px solid #c0bcd7;border-radius:5px;font-size:.91rem}
+#topics a:hover{background:#f0edff}
+#deadlines{border:0;border-left:5px solid #d1472c;background:#fff0e6;border-radius:0;padding:1rem 1.25rem;scroll-margin-top:4rem}
+#deadlines h2{font-size:1.2rem}
+#deadlines p{font-size:.94rem}
+#deadline-status{font-weight:650}
+#chosen li{border-color:#debfaf}
+#status{scroll-margin-top:6rem;font-variant-numeric:tabular-nums}
+#rows li{border-left:0;border-top:3px solid var(--ink);padding:1.2rem}
+#rows h3{font-size:clamp(1.15rem,2vw,1.42rem);letter-spacing:-.02em}
+#rows li>a{font-weight:650}
+@media(max-width:1100px){
+ #form{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #form label:has(#query){grid-row:1;grid-column:1/3}
+ #form .buttons{grid-row:1;grid-column:3}
+ #form .buttons button{flex:1}
+}
+@media(max-width:760px){
+ .public-voice{padding-right:0;background-size:34% auto;background-position:100% 1rem;padding-block:1rem}
+ .public-voice h1{width:65%;font-size:clamp(1.9rem,7.9vw,3.6rem)}
+ .public-voice .intro{font-size:1rem;margin:.65rem 0}
+ #form{grid-template-columns:1fr 1fr;padding:1rem;gap:.55rem .65rem}
+ #form label:has(#query){grid-column:1/-1}
+ #form .buttons{grid-row:auto;grid-column:2}
+ #form button{padding:.3rem}
+ #horizon{padding:.75rem;gap:.45rem}
+ #horizon strong{width:100%}
+ #horizon button{padding:.38rem .55rem;font-size:.84rem}
+ #form label{font-size:.82rem}
+ #form select,#query{font-size:1rem;padding-inline:.4rem}
+}
+@media(max-width:360px){
+ #form{grid-template-columns:1fr}
+ #form .buttons{grid-column:1}
+}
+header>a{white-space:nowrap}
+@media(max-width:530px){
+ header{font-size:.82rem;padding-block:.75rem;gap:.45rem}
+ header nav{justify-content:flex-end;gap:.28rem .6rem}
+ header nav a{white-space:nowrap}
+}

@@ -1,5 +1,17 @@
-<h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<div class="public-voice">
+<div>
+<h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p>
+<nav aria-label="On this page"><a href="#status">Matching records ↓</a><a href="#deadlines" id="calendar-link" hidden>My calendar ↓</a></nav>
+</div>
+</div>
 <form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Search records<input id="query" type="search" placeholder="Search any subject"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
+<section id="horizon" hidden aria-label="Filter results by calendar eligibility">
+<strong>Deadlines</strong>
+<button type="button" data-window="" aria-pressed="true">All matches</button>
+<button type="button" data-window="30" aria-pressed="false">Next 30 days</button>
+<button type="button" data-window="eligible" aria-pressed="false">Can add to calendar</button>
+<p id="window-note">Upcoming dates include today (UTC). Confirm the closing time with the department.</p>
+</section>
 <section id="ideas" hidden aria-labelledby="ideas-heading"><h2 id="ideas-heading">Try a topic</h2><p id="scope"></p><div id="topics"></div></section>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
 <section class="card" id="deadlines" aria-labelledby="deadline-title" hidden>
@@ -17,4 +29,5 @@
 <p id="deadline-status" role="status"></p>
 </section>
 <h2>Matching records</h2><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><p id="broaden" hidden></p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs"></script>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=deadlines"></script>

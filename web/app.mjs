@@ -1,10 +1,11 @@
-import {deadline,calendarFile} from './calendar.mjs';
+import {deadline,calendarFile,byDeadline} from './calendar.mjs?v=deadlines';
 import {selectRows, sourceLink, topicsFor} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
 const params = new URLSearchParams(location.search);
 let rows = [], found = [], page = 0, serial = 0;
+let horizon = ['30','eligible'].includes(params.get('deadline')) ? params.get('deadline') : '';
 const take = 20;
 const cached = new Map();
 
@@ -137,6 +138,7 @@ async function main() {
   checkedAt=index.checked_at;
   $('deadline-title').tabIndex=-1;
   $('deadlines').hidden=false;
+  $('calendar-link').hidden=false;
   updateCalendar();
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
@@ -156,6 +158,7 @@ async function main() {
     a.addEventListener('click',async event=>{
       if (!chosen.size || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      horizon='';
       query.value=q;
       if (all) group.value='';
       history.replaceState(null,'',url);
@@ -165,7 +168,7 @@ async function main() {
   }
   function showTopics() {
     const ideas=topicsFor(rows,cfg.topics || []);
-    $('scope').textContent=(group.value || 'All statuses')+' · Counts cover this edition. Choosing a topic clears the department and report filters.';
+    $('scope').textContent=(group.value || 'All statuses')+' · Counts cover this edition. Choosing a topic clears the department, report and deadline filters.';
     $('topics').replaceChildren(...ideas.map(({q,count})=>topicLink(q,false,q+' · '+count.toLocaleString('en-CA'))));
     $('ideas').hidden=!ideas.length;
     query.placeholder=ideas.length?'Try '+ideas[0].q:'Search any subject';
@@ -184,11 +187,26 @@ async function main() {
       return 12742*Math.asin(Math.sqrt(Math.min(1,a)))<=Number(near);
     }
     found=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
+    const withDates=byDeadline(found,checkedAt);
+    const short=withDates.filter(entry=>entry.days<30);
+    for(const button of $('horizon').querySelectorAll('button')) {
+      const range=button.dataset.window;
+      const amount=range==='30'?short.length:range==='eligible'?withDates.length:found.length;
+      button.textContent=button.dataset.title+' · '+amount.toLocaleString('en-CA');
+      button.setAttribute('aria-pressed',String(horizon===range));
+    }
+    $('horizon').hidden=!!group.value && group.value!=='Accepting input';
+    if($('horizon').hidden) horizon='';
+    if(horizon) found=(horizon==='30'?short:withDates).map(entry=>entry.row);
+    $('window-note').textContent=horizon
+      ? 'Earliest first. Only entries with a valid calendar date and a direct federal link qualify. Check closing times with the department.'
+      : 'Next 30 days includes today (UTC). Calendar entries need a dated deadline and a direct federal link.';
     if(updateURL) {
       const url=new URL(location.href);
       for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
+      if(horizon) url.searchParams.set('deadline',horizon); else url.searchParams.delete('deadline');
       if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
       history.replaceState(null,'',url);
     }
@@ -200,7 +218,7 @@ async function main() {
   }
   async function load(selectedFacet='', updateURL=true, selectedExtra='') {
     const seq=++serial;
-    $('ideas').hidden=true; $('broaden').hidden=true;
+    $('ideas').hidden=true; $('broaden').hidden=true; $('horizon').hidden=true;
     status.textContent='Loading records…'; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
     try {
       const list=index.groups.filter(g=>!group.value||g.label===group.value);
@@ -218,11 +236,15 @@ async function main() {
       showTopics(); filter(updateURL);
     } catch { if(seq===serial){ rows=[];found=[];status.textContent='Could not load these records. Choose another group or reload to retry.'; } }
   }
-  group.addEventListener('change',()=>load());
+  for (const button of $('horizon').querySelectorAll('button')) {
+    button.dataset.title=button.textContent;
+    button.addEventListener('click',()=>{horizon=button.dataset.window;filter(true);});
+  }
+  group.addEventListener('change',()=>{horizon='';load();});
   $('extra')?.addEventListener('change',()=>filter(true));
   facet.addEventListener('change',()=>filter(true));
-  $('form').addEventListener('submit',e=>{e.preventDefault();filter(true);});
-  $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
+  $('form').addEventListener('submit',e=>{e.preventDefault();filter(true);status.focus();});
+  $('clear').addEventListener('click',()=>{horizon='';query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
   await load(params.get('facet')||'',false,params.get('extra')||'');
 }

@@ -48,6 +48,18 @@ try:
         page.goto('http://127.0.0.1:'+str(server.server_port)+'/')
         choices=page.locator('.pick-deadline input')
         expect(choices).to_have_count(2)
+        page.locator('[data-window="30"]').click()
+        expect(page.locator('#rows li')).to_have_count(1)
+        expect(page.locator('#rows')).to_contain_text('Topic one')
+        assert 'deadline=30' in page.url
+        page.reload()
+        expect(page.locator('[data-window="30"]')).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#rows li')).to_have_count(1)
+        page.locator('[data-window="eligible"]').click()
+        expect(page.locator('#rows li')).to_have_count(2)
+        page.locator('[data-window=""]').click()
+        expect(page.locator('#rows li')).to_have_count(3)
+        assert 'deadline=' not in page.url
         choices.first.check()
         choices.last.check()
         expect(page.locator('#deadline-status')).to_contain_text('2 selected')

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deadline,calendarFile} from '../web/calendar.mjs';
+import {deadline,calendarFile,byDeadline} from '../web/calendar.mjs';
 
 const checked='2026-03-05T03:00:00Z';
 const now=new Date('2026-03-06T11:00:00Z');
@@ -43,4 +43,13 @@ test('text controls stay inside the event and UTF-8 lines fold cleanly',()=>{
   assert.equal(result.reminders,0);
   assert.ok(result.text.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
   assert.ok(result.text.replaceAll('\r\n ','').includes('Québec'.repeat(25)+'\\nATTACH:abc\\,\\;'));
+});
+
+test('deadline order uses midnight UTC and the same eligibility rules as export',()=>{
+  const rows=[row(4,'2026-04-05'),row(4,'2026-04-04'),row(4,'2026-03-05'),
+    row(4,'2026-03-06'),row(7,'https://invalid.example/test'),row(1,'Closed')];
+  const upcoming=byDeadline(rows,checked,now);
+  assert.deepEqual(upcoming.map(e=>e.days),[0,29,30]);
+  assert.equal(upcoming[0].row,rows[3]);
+  assert.equal(rows[0][4],'2026-04-05');
 });

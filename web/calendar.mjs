@@ -70,3 +70,15 @@ export function calendarFile(rows, checkedAt, advance, now = new Date()) {
   const text=events.size ? [...lines,'END:VCALENDAR',''].map(fold).join('\r\n') : '';
   return {text,count:events.size,reminders};
 }
+
+// Reuse the export rules, including the federal link and the register's check date.
+export function byDeadline(rows, checkedAt, now = new Date()) {
+  const midnight = Date.parse(now.toISOString().slice(0,10)+'T00:00:00Z');
+  const matches = [];
+  for (const row of rows) {
+    if (row[1] !== 'Accepting input') continue;
+    const event = deadline(row, checkedAt, now);
+    if (event.uid) matches.push({row, days:(Date.parse(event.end+'T00:00:00Z')-midnight)/86400000});
+  }
+  return matches.sort((a,b)=>a.days-b.days);
+}

@@ -2,6 +2,8 @@
 
 Find federal consultations by subject, department and deadline, then open the participation or published report link. [Open Consultation Watch](https://coolcode.ca/consultationwatch/) · [Saved results](https://coolcode.ca/consultationwatch/results/)
 
+Filter searches by dates you can add to a calendar, or the 30 days starting today (UTC). Both views use the same eligibility checks as the calendar export and put the earliest deadlines first. The URL keeps the deadline filter. Calendar selections stay in this tab until you reload.
+
 <!-- coolcode:guide -->
 Choose a topic with a match count in the selected status. If a subject such as plastic has no open records, follow the link to search across statuses, including closed consultations. Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Select eligible deadlines across search results to download an all-day calendar with department links. Confirm that submissions are still accepted on the department’s page.
 <!-- /coolcode:guide -->
